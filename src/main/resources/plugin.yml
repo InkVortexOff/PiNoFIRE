@@ -1,0 +1,35 @@
+name: PiNoFIRE
+version: 1.2.0
+main: ru.f1xal.pinofire.PiNoFIRE
+api-version: '26.2'
+depend: [PiLib]
+author: f1xal
+description: Удаляет огонь для противодействия лагам. Вечный огонь на незерраке не трогает (кроме ручной очистки all).
+
+commands:
+  pinofire:
+    description: Управление плагином PiNoFIRE
+    usage: |
+      /pinofire reload
+      /pinofire clear [fire|all] [world]
+      /pinofire status
+    aliases: [pnf]
+    permission: pinofire.use
+
+permissions:
+  pinofire.use:
+    description: Базовый доступ к /pinofire status
+    default: op
+  pinofire.clear:
+    description: Доступ к /pinofire clear
+    default: op
+  pinofire.reload:
+    description: Доступ к /pinofire reload
+    default: op
+  pinofire.admin:
+    description: Полный доступ (включает все выше)
+    default: op
+    children:
+      pinofire.use: true
+      pinofire.clear: true
+      pinofire.reload: true
